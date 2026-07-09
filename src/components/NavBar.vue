@@ -1,277 +1,191 @@
-<script setup>
-// استيراد الدوال الضرورية من Vue
-import { ref, onMounted, onUnmounted } from 'vue'
-
-// حالة القائمة المتنقلة (مفتوحة / مغلقة)
-const menuOpen = ref(false)
-
-// حالة شريط التنقل عند التمرير
-const scrolled = ref(false)
-
-// روابط التنقل
-const navLinks = [
-  { label: 'الرئيسية', href: '#hero' },
-  { label: 'المنتجات',  href: '#products' },
-  { label: 'عن باريس',  href: '#about' },
-  { label: 'تواصل معنا', href: '#contact' },
-]
-
-// دالة التحقق من موضع التمرير
-const handleScroll = () => {
-  scrolled.value = window.scrollY > 60
-}
-
-// دالة إغلاق القائمة وتمرير القسم
-const navigateTo = (href) => {
-  menuOpen.value = false
-  const el = document.querySelector(href)
-  if (el) el.scrollIntoView({ behavior: 'smooth' })
-}
-
-// إضافة وإزالة مستمع حدث التمرير
-onMounted(() => window.addEventListener('scroll', handleScroll))
-onUnmounted(() => window.removeEventListener('scroll', handleScroll))
-</script>
-
 <template>
-  <!-- شريط التنقل الرئيسي - يتغير مظهره عند التمرير -->
-  <nav class="navbar" :class="{ 'navbar--scrolled': scrolled }">
-    <div class="navbar__container container">
-
+  <header class="navbar" :class="{ 'scrolled': isScrolled }">
+    <div class="container nav-container">
       <!-- الشعار -->
-      <a class="navbar__logo" href="#hero" @click.prevent="navigateTo('#hero')">
-        <span class="navbar__logo-icon">⚙</span>
-        <span class="navbar__logo-text">باريس</span>
-        <span class="navbar__logo-sub">للحديد ومواد البناء</span>
-      </a>
+      <div class="logo">
+        <router-link to="/">
+          <h1>Paris</h1>
+        </router-link>
+      </div>
 
-      <!-- روابط التنقل - للشاشات الكبيرة -->
-      <ul class="navbar__links">
-        <li v-for="link in navLinks" :key="link.href">
-          <a
-            :href="link.href"
-            class="navbar__link"
-            @click.prevent="navigateTo(link.href)"
-          >
-            {{ link.label }}
-            <span class="navbar__link-bar"></span>
-          </a>
-        </li>
-      </ul>
-
-      <!-- زر طلب الآن في شريط التنقل -->
-      <a href="#contact" class="navbar__cta btn-primary" @click.prevent="navigateTo('#contact')">
-        <span>اطلب الآن</span>
-      </a>
+      <!-- القائمة الرئيسية -->
+      <nav class="nav-links" :class="{ 'active': isMenuOpen }">
+        <router-link to="/" @click="closeMenu">الرئيسية</router-link>
+        <router-link to="/jobs" @click="closeMenu">الوظائف</router-link>
+        <router-link to="/about" @click="closeMenu">من نحن</router-link>
+        <router-link to="/contact" @click="closeMenu">اتصل بنا</router-link>
+      </nav>
 
       <!-- زر القائمة للجوال -->
-      <button
-        class="navbar__burger"
-        :class="{ 'navbar__burger--open': menuOpen }"
-        @click="menuOpen = !menuOpen"
-        aria-label="تبديل القائمة"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
+      <div class="mobile-toggle" @click="toggleMenu">
+        <span class="bar" :class="{ 'active': isMenuOpen }"></span>
+        <span class="bar" :class="{ 'active': isMenuOpen }"></span>
+        <span class="bar" :class="{ 'active': isMenuOpen }"></span>
+      </div>
     </div>
-
-    <!-- القائمة المتنقلة للجوال -->
-    <div class="navbar__mobile" :class="{ 'navbar__mobile--open': menuOpen }">
-      <ul class="navbar__mobile-links">
-        <li v-for="link in navLinks" :key="link.href">
-          <a
-            :href="link.href"
-            class="navbar__mobile-link"
-            @click.prevent="navigateTo(link.href)"
-          >
-            {{ link.label }}
-          </a>
-        </li>
-        <li>
-          <a href="#contact" class="btn-primary" @click.prevent="navigateTo('#contact')">
-            <span>اطلب الآن</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </nav>
+  </header>
 </template>
 
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue';
+
+// حالة القائمة في الجوال
+const isMenuOpen = ref(false);
+// حالة التمرير لتبديل شكل الشريط
+const isScrolled = ref(false);
+
+// وظيفة فتح/إغلاق القائمة
+const toggleMenu = () => {
+  isMenuOpen.value = !isMenuOpen.value;
+};
+
+// وظيفة إغلاق القائمة عند النقر على الروابط
+const closeMenu = () => {
+  isMenuOpen.value = false;
+};
+
+// وظيفة متابعة التمرير
+const handleScroll = () => {
+  if (window.scrollY > 50) {
+    isScrolled.value = true;
+  } else {
+    isScrolled.value = false;
+  }
+};
+
+// إضافة مستمع لحدث التمرير عند التحميل
+onMounted(() => {
+  window.addEventListener('scroll', handleScroll);
+});
+
+// إزالة مستمع التمرير عند تدمير المكون
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll);
+});
+</script>
+
 <style scoped>
-/* --- شريط التنقل الرئيسي --- */
+/* إعدادات الشريط العلوي الأساسية */
 .navbar {
   position: fixed;
   top: 0;
-  right: 0;
   left: 0;
+  width: 100%;
+  background-color: #fff;
+  height: 70px;
+  display: flex;
+  align-items: center;
   z-index: 1000;
-  padding: 20px 0;
-  background: transparent;
-  transition: all 0.4s ease;
+  transition: var(--transition);
+  border-bottom: 1px solid var(--border-color);
 }
 
-/* تأثير الشريط عند التمرير */
-.navbar--scrolled {
-  padding: 12px 0;
-  background: rgba(10, 10, 10, 0.96);
-  backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(232, 119, 34, 0.2);
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+/* حالة التمرير للشريط */
+.navbar.scrolled {
+  box-shadow: var(--shadow);
+  height: 60px;
 }
 
-.navbar__container {
+.nav-container {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 24px;
-}
-
-/* --- الشعار --- */
-.navbar__logo {
-  display: flex;
   align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  flex-shrink: 0;
 }
 
-.navbar__logo-icon {
-  font-size: 1.8rem;
-  color: var(--color-orange);
-  animation: spin 8s linear infinite;
+/* تنسيق الشعار */
+.logo h1 {
+  font-size: 24px;
+  color: var(--primary-color);
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 1px;
 }
 
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
+/* تنسيقات الروابط */
+.nav-links {
+  display: flex;
+  gap: 30px;
 }
 
-.navbar__logo-text {
-  font-size: 1.6rem;
-  font-weight: 900;
-  color: var(--color-white);
-  line-height: 1;
-}
-
-.navbar__logo-sub {
-  font-size: 0.65rem;
-  color: var(--color-orange);
+.nav-links a {
+  font-size: 16px;
   font-weight: 600;
-  align-self: flex-end;
-  margin-bottom: 3px;
-}
-
-/* --- روابط التنقل --- */
-.navbar__links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  list-style: none;
-}
-
-.navbar__link {
+  color: var(--text-muted);
   position: relative;
-  display: block;
-  padding: 8px 14px;
-  color: var(--color-gray-lighter);
-  text-decoration: none;
-  font-size: 0.95rem;
-  font-weight: 600;
-  transition: color 0.3s ease;
+  padding: 5px 0;
 }
 
-.navbar__link:hover { color: var(--color-orange); }
+/* تأثيرات التحويم للروابط */
+.nav-links a:hover,
+.nav-links a.router-link-active {
+  color: var(--primary-color);
+}
 
-.navbar__link-bar {
+.nav-links a::after {
+  content: '';
   position: absolute;
-  bottom: 4px;
-  right: 14px;
-  left: 14px;
+  bottom: 0;
+  right: 0;
+  width: 0;
   height: 2px;
-  background: var(--color-orange);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.3s ease;
-  border-radius: 2px;
+  background-color: var(--primary-color);
+  transition: width 0.3s ease;
 }
 
-.navbar__link:hover .navbar__link-bar { transform: scaleX(1); }
-
-/* --- زر CTA في الناف --- */
-.navbar__cta {
-  padding: 10px 24px;
-  font-size: 0.9rem;
-  flex-shrink: 0;
+.nav-links a:hover::after,
+.nav-links a.router-link-active::after {
+  width: 100%;
 }
 
-/* --- زر الهامبرغر للجوال --- */
-.navbar__burger {
+/* زر الجوال (Hamburger Menu) */
+.mobile-toggle {
   display: none;
   flex-direction: column;
-  justify-content: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
-  background: none;
-  border: 1px solid rgba(232, 119, 34, 0.4);
-  border-radius: 6px;
   cursor: pointer;
-  padding: 8px;
+  z-index: 1001;
 }
 
-.navbar__burger span {
-  display: block;
-  height: 2px;
-  background: var(--color-orange);
-  border-radius: 2px;
-  transition: all 0.3s ease;
+.mobile-toggle .bar {
+  width: 25px;
+  height: 3px;
+  background-color: var(--secondary-color);
+  transition: var(--transition);
 }
 
-.navbar__burger--open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.navbar__burger--open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.navbar__burger--open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* --- القائمة المتنقلة --- */
-.navbar__mobile {
-  max-height: 0;
-  overflow: hidden;
-  transition: max-height 0.4s ease;
-  background: rgba(10, 10, 10, 0.98);
-  border-top: 1px solid rgba(232, 119, 34, 0.15);
+/* تحويل شكل زر الجوال عند الفتح */
+.mobile-toggle .bar.active:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.mobile-toggle .bar.active:nth-child(2) {
+  opacity: 0;
+}
+.mobile-toggle .bar.active:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
 }
 
-.navbar__mobile--open { max-height: 400px; }
+/* التجاوب مع الشاشات الصغيرة */
+@media (max-width: 768px) {
+  .mobile-toggle {
+    display: flex;
+  }
 
-.navbar__mobile-links {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  padding: 16px 24px 24px;
-  gap: 4px;
-}
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 250px;
+    height: 100vh;
+    background-color: #fff;
+    flex-direction: column;
+    padding-top: 80px;
+    padding-right: 30px;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+    transition: var(--transition);
+  }
 
-.navbar__mobile-link {
-  display: block;
-  padding: 12px 0;
-  color: var(--color-gray-lighter);
-  text-decoration: none;
-  font-size: 1rem;
-  font-weight: 600;
-  border-bottom: 1px solid rgba(255,255,255,0.06);
-  transition: color 0.3s ease, padding-right 0.3s ease;
-}
-
-.navbar__mobile-link:hover {
-  color: var(--color-orange);
-  padding-right: 8px;
-}
-
-/* --- استجابة الجوال --- */
-@media (max-width: 900px) {
-  .navbar__links,
-  .navbar__cta { display: none; }
-  .navbar__burger { display: flex; }
+  .nav-links.active {
+    right: 0;
+  }
 }
 </style>
