@@ -1,70 +1,55 @@
 # 📱💻 Paris Iron
 
-<<<<<<< HEAD
-موقع منصه باريس للحديد ومواد البناء 
----
-
-## 📌 نبذة عن المشروع
-موقع مميز عن منصه باريس للحديد ومواد البناء  المشروع مصمم بلغه vui.js 
-=======
-موقع منصه باريس للتوضيف 
----
-
-## 📌 نبذة عن المشروع
-موقع مميز عن منصه باريس للتوضيف داخل اليمن المشروع مصمم بلغه vui.js 
->>>>>>> 37dd174479c45708d70932b7fdcf8e43f4d379b9
+Paris Iron platform for iron and construction materials.
 
 ---
 
-## 🎯 أهداف المشروع
+## 📌 Project Overview
 
-<<<<<<< HEAD
-- عرض المنتجات بطريقه سهله ومنضمه ومرتبه 
--  سهوله الاستخدام من قبل كل المستخدمين 
-=======
-- عرض الوضائف بطريقه سهله ومنضمه ومرتبه 
--  سهوله الاستخدام من قبل كل الباحثيين عن العمل
->>>>>>> 37dd174479c45708d70932b7fdcf8e43f4d379b9
- 
+A professional website for Paris Iron and construction materials.  
+The project is designed and developed using Vue.js.
+
 ---
 
-## 💻 التقنيات المستخدمة
+## 🎯 Project Goals
 
+- Display products in an easy, organized, and well-structured way.
+- Provide a simple and user-friendly experience for all users.
+
+---
+
+## 💻 Technologies Used
 
 - Vue.js
-- css
+- CSS
 
 ---
 
-## 🎨 المميزات
+## 🎨 Features
 
-- تصميم عصري واحترافي  
-- واجهة سهلة الاستخدام  
-<<<<<<< HEAD
-- عرض منظم للمنتجات  
-=======
-- عرض منظم للوضائف  
->>>>>>> 37dd174479c45708d70932b7fdcf8e43f4d379b9
-- متجاوب مع جميع الأجهزة (Responsive)  
-- أداء سريع وسلس  
-- تجربة مستخدم حديثة باستخدام Vue.js  
+- Modern and professional design.
+- Easy-to-use interface.
+- Organized product display.
+- Responsive design for all devices.
+- Fast and smooth performance.
+- Modern user experience using Vue.js.
 
 ---
 
-## 👨‍💻 المطور
+## 👨‍💻 Developer
 
-**محمد مجيب بشر**
+**Mohammed Mojeeb Bishr**
 
 ---
 
-## 📞 التواصل
+## 📞 Contact
 
 - 📱 +967 772062777  
 - 📱 +967 782807337  
 
 ---
 
-## 🚀 طريقة التشغيل
+## 🚀 How to Run
 
 ```bash
 npm install
